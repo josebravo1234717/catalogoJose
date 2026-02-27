@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - Rosa Eterna</title>
+    <!-- Iconos y Fuentes -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d6336c;
+            --primary-dark: #a61e4d;
+            --text-dark: #343a40;
+            --text-light: #868e96;
+            --bg-color: #fff0f3;
+            --card-bg: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+        }
+
+        /* Header & Nav */
+        header {
+            background: white;
+            padding: 15px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-btn {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        .btn-admin {
+            padding: 8px 15px;
+            border: 1px solid var(--primary);
+            border-radius: 20px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-admin:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), url('https://images.unsplash.com/photo-1490750967868-58cb75069ed6?auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        /* Filters */
+        .filters-container {
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .category-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: none;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--text-light);
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 10px 15px 10px 35px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            outline: none;
+            width: 250px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        /* Product Grid */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .card-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
+        .card-info {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-category {
+            font-size: 0.8rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .price {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .add-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .add-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .delete-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: #fa5252;
+        }
+
+        /* Estilos del Carrito */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .cart-item-info {
+            flex: 1;
+        }
+        .cart-item-title {
+            font-weight: bold;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+        .cart-item-price {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+        .remove-item {
+            color: #ff6b6b;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: color 0.2s;
+        }
+        .remove-item:hover { color: #fa5252; }
+        
+        .cart-total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #eee;
+            color: var(--primary-dark);
+        }
+        
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        .whatsapp-btn:hover {
+            background: #128C7E;
+        }
+
+        /* Estilos del Modal (Ventana Emergente) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+            animation: slideDown 0.4s ease;
+        }
+        @keyframes slideDown { from {transform: translateY(-50px); opacity: 0;} to {transform: translateY(0); opacity: 1;} }
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #aaa;
+            transition: color 0.3s;
+        }
+        .close-modal:hover { color: var(--primary); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: var(--text-dark); }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Lato', sans-serif;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="brand">
+            <i class="fa-solid fa-spa"></i> Rosa Eterna
+        </a>
+        <div class="nav-actions">
+            <a href="Untitled-1.html" class="btn-admin">Ir al Dashboard</a>
+            <button class="btn-admin" onclick="toggleModal()"><i class="fa-solid fa-plus"></i> Nuevo Producto</button>
+            <div class="cart-btn" onclick="toggleCart()">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Nuestros Arreglos</h1>
+        <p>Elegancia y frescura en cada detalle</p>
+    </section>
+
+    <div class="filters-container">
+        <div class="category-btns">
+            <button class="filter-btn active" onclick="filterProducts('all')">Todos</button>
+            <button class="filter-btn" onclick="filterProducts('amor')">Amor</button>
+            <button class="filter-btn" onclick="filterProducts('cumpleanos')">Cumpleaños</button>
+            <button class="filter-btn" onclick="filterProducts('bodas')">Bodas</button>
+            <button class="filter-btn" onclick="filterProducts('funebres')">Fúnebres</button>
+        </div>
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="search-input" placeholder="Buscar arreglo..." onkeyup="searchProducts()">
+        </div>
+    </div>
+
+    <div class="catalog-grid" id="catalog-grid">
+        <!-- Los productos se cargarán aquí con JS -->
+    </div>
+
+    <!-- Modal para Agregar Producto -->
+    <div id="addProductModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="toggleModal()">&times;</span>
+            <h2 style="font-family: 'Playfair Display', serif; color: var(--primary-dark); margin-bottom: 20px; text-align: center;">Nuevo Arreglo Floral</h2>
+            <form id="addProductForm" onsubmit="handleNewProduct(event)">
+                <div class="form-group">
+                    <label>Detalle (Nombre del producto)</label>
+                    <input type="text" id="new-name" placeholder="Ej. Ramo de Rosas Rojas" required>
+                </div>
+                <div class="form-group">
+                    <label>Descripción (Categoría)</label>
+                    <select id="new-category" required>
+                        <option value="amor">Amor</option>
+                        <option value="cumpleanos">Cumpleaños</option>
+                        <option value="bodas">Bodas</option>
+                        <option value="funebres">Fúnebres</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Valor</label>
+                    <input type="number" id="new-price" step="0.01" placeholder="0.00" required>
+                </div>
+                <div class="form-group">
+                    <label>Imagen (Seleccionar archivo)</label>
+                    <input type="file" id="new-image" accept="image/*" required>
+                </div>
+                <button type="submit" class="add-btn" style="width: 100%; padding: 12px; font-size: 1rem; margin-top: 10px;">Guardar Producto</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal del Carrito -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="toggleCart()">&times;</span>
+            <h2 style="font-family: 'Playfair Display', serif; color: var(--primary-dark); margin-bottom: 20px; text-align: center;">Tu Carrito de Compras</h2>
+            <div id="cart-items-container">
+                <!-- Items se generan con JS -->
+            </div>
+            <div class="cart-total" id="cart-total">Total: $0.00</div>
+            <button class="whatsapp-btn" onclick="checkoutWhatsApp()">
+                <i class="fa-brands fa-whatsapp"></i> Enviar Pedido por WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Datos de Ejemplo (Base de datos simulada)
+        let products = [];
+        const storedData = localStorage.getItem('rosa_eterna_productos');
+
+        if (storedData) {
+            products = JSON.parse(storedData);
+        } else {
+            products = [
+                { id: 1, name: "Ramo Pasión Roja", category: "amor", price: 450.00, img: "https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=500&q=60" },
+                { id: 2, name: "Caja de Tulipanes", category: "cumpleanos", price: 600.00, img: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=500&q=60" },
+                { id: 3, name: "Centro de Mesa Blanco", category: "bodas", price: 850.00, img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=500&q=60" },
+                { id: 4, name: "Corona de Lirios", category: "funebres", price: 1200.00, img: "https://images.unsplash.com/photo-1595268960068-15a46e753404?auto=format&fit=crop&w=500&q=60" },
+                { id: 5, name: "Ramo Primaveral", category: "cumpleanos", price: 350.00, img: "https://images.unsplash.com/photo-1494336934272-f0efcedfc8d7?auto=format&fit=crop&w=500&q=60" },
+                { id: 6, name: "Arreglo Corazón", category: "amor", price: 950.00, img: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=500&q=60" },
+            ];
+            saveProducts(); // Guardar iniciales para persistencia
+        }
+
+        const grid = document.getElementById('catalog-grid');
+        let cart = JSON.parse(localStorage.getItem('rosa_eterna_cart')) || [];
+        let currentCategory = 'all';
+
+        function renderProducts(items) {
+            grid.innerHTML = items.map(item => `
+                <div class="product-card">
+                    <div class="card-img">
+                        <img src="${item.img}" alt="${item.name}">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-category">${item.category}</span>
+                        <h3 class="card-title">${item.name}</h3>
+                        <div class="card-footer">
+                            <span class="price">$${item.price.toFixed(2)}</span>
+                            <div class="actions">
+                                <button class="delete-btn" onclick="deleteProduct(${item.id})" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                                <button class="add-btn" onclick="addToCart(${item.id})"><i class="fa-solid fa-plus"></i> Agregar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts(category) {
+            currentCategory = category;
+            // Actualizar botones activos
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (category === 'all') {
+                renderProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                renderProducts(filtered);
+            }
+        }
+
+        function searchProducts() {
+            const term = document.getElementById('search-input').value.toLowerCase();
+            const filtered = products.filter(p => p.name.toLowerCase().includes(term));
+            renderProducts(filtered);
+        }
+
+        function saveProducts() {
+            try {
+                localStorage.setItem('rosa_eterna_productos', JSON.stringify(products));
+            } catch (e) {
+                alert("¡Atención! El almacenamiento está lleno. Intenta usar imágenes más pequeñas.");
+                console.error("Error al guardar:", e);
+            }
+        }
+
+        function deleteProduct(id) {
+            if(confirm('¿Estás seguro de que deseas eliminar este arreglo del catálogo?')) {
+                products = products.filter(p => p.id !== id);
+                saveProducts();
+                
+                // Refrescar vista actual
+                if (currentCategory === 'all') renderProducts(products);
+                else renderProducts(products.filter(p => p.category === currentCategory));
+            }
+        }
+
+        // Funciones del Modal y Agregar Producto
+        function toggleModal() {
+            const modal = document.getElementById('addProductModal');
+            if (modal.style.display === 'block') {
+                modal.style.display = 'none';
+            } else {
+                modal.style.display = 'block';
+            }
+        }
+
+        // Cerrar modal si se hace clic fuera
+        window.onclick = function(event) {
+            const modal = document.getElementById('addProductModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        function handleNewProduct(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('new-name').value;
+            const category = document.getElementById('new-category').value;
+            const price = parseFloat(document.getElementById('new-price').value);
+            const fileInput = document.getElementById('new-image');
+            const file = fileInput.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+                
+                // Convertir imagen a formato que el navegador entiende (Base64)
+                reader.onload = function(e) {
+                    const imgUrl = e.target.result; 
+                    
+                    const newProduct = {
+                        id: Date.now(), // ID único
+                        name: name,
+                        category: category,
+                        price: price,
+                        img: imgUrl
+                    };
+
+                    products.push(newProduct);
+                    saveProducts();
+                    
+                    // Actualizar la vista
+                    if (currentCategory === 'all' || currentCategory === category) {
+                        renderProducts(currentCategory === 'all' ? products : products.filter(p => p.category === currentCategory));
+                    }
+                    
+                    toggleModal();
+                    document.getElementById('addProductForm').reset();
+                    alert('¡Producto agregado exitosamente!');
+                };
+
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // --- LÓGICA DEL CARRITO ---
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (product) {
+                cart.push(product);
+                saveCart();
+                updateCartCount();
+                alert(`¡${product.name} agregado al carrito!`);
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCart();
+            updateCartCount();
+            renderCart(); // Actualizar la vista del modal si está abierto
+        }
+
+        function saveCart() {
+            localStorage.setItem('rosa_eterna_cart', JSON.stringify(cart));
+        }
+
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            if (modal.style.display === 'block') {
+                modal.style.display = 'none';
+            } else {
+                modal.style.display = 'block';
+                renderCart();
+            }
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#888; margin: 20px 0;">Tu carrito está vacío.</p>';
+                totalEl.innerHTML = 'Total: $0.00';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map((item, index) => {
+                total += item.price;
+                return `
+                    <div class="cart-item">
+                        <img src="${item.img}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                        </div>
+                        <i class="fa-solid fa-trash remove-item" onclick="removeFromCart(${index})" title="Quitar"></i>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.innerHTML = `Total: $${total.toFixed(2)}`;
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert("Agrega productos al carrito primero.");
+                return;
+            }
+
+            let message = "Hola Rosa Eterna, me gustaría realizar el siguiente pedido:%0A%0A";
+            let total = 0;
+
+            cart.forEach(item => {
+                message += `- ${item.name}: $${item.price.toFixed(2)}%0A`;
+                total += item.price;
+            });
+
+            message += `%0A*Total a Pagar: $${total.toFixed(2)}*`;
+            message += "%0A%0A¿Me podrían confirmar la disponibilidad y los métodos de pago? Gracias.";
+
+            const phone = "593969482140";
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        }
+
+        // Cargar productos al inicio
+        renderProducts(products);
+        updateCartCount();
+    </script>
+</body>
+</html>
